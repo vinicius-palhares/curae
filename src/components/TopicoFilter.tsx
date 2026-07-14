@@ -14,7 +14,7 @@ export function TopicoFilter({
     'rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors'
   const active = 'border-primary bg-primary text-primary-foreground'
   const inactive =
-    'border-border bg-background text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+    'border-border bg-card text-muted-foreground hover:bg-accent hover:text-accent-foreground'
 
   return (
     <div className="flex flex-wrap gap-2">

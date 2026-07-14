@@ -7,7 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@astryxdesign/core/Badge'
 import { EmptyState, ListSkeleton } from '@/components/States'
 import { formatData } from '@/lib/format'
 import type { Artigo } from '@/types/domain'
@@ -60,7 +60,7 @@ export function ArtigosTable({
               </TableCell>
               <TableCell>
                 {a.topico_nome ? (
-                  <Badge variant="secondary">{a.topico_nome}</Badge>
+                  <Badge variant="neutral" label={a.topico_nome} />
                 ) : null}
               </TableCell>
             </TableRow>

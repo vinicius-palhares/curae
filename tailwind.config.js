@@ -1,86 +1,82 @@
 import tailwindcssAnimate from 'tailwindcss-animate'
 
-/** @type {import('tailwindcss').Config} */
+/**
+ * Tailwind bridge para o design system Astryx.
+ * As cores/raios/tipografia apontam para os CSS custom properties dos
+ * tokens do Astryx (ver `npx astryx docs tokens`), então classes utilitárias
+ * como `bg-card` / `text-muted-foreground` / `border` já herdam o tema.
+ *
+ * Obs.: os tokens do Astryx são cores completas (não canais HSL), então
+ * NÃO usar modificador de opacidade do Tailwind neles (ex: `bg-primary/10`).
+ * Para versões suaves, usar os tokens `*-muted` / `background-*` do Astryx.
+ *
+ * @type {import('tailwindcss').Config}
+ */
 export default {
-  darkMode: ['class'],
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     container: {
       center: true,
       padding: '1.5rem',
-      screens: { '2xl': '1400px' },
+      screens: { '2xl': '1280px' },
     },
     extend: {
       colors: {
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+        border: 'var(--color-border)',
+        'border-emphasized': 'var(--color-border-emphasized)',
+        input: 'var(--color-border-emphasized)',
+        ring: 'var(--color-accent)',
+        background: 'var(--color-background-body)',
+        surface: 'var(--color-background-surface)',
+        foreground: 'var(--color-text-primary)',
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
+          DEFAULT: 'var(--color-accent)',
+          foreground: 'var(--color-on-accent)',
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
-        },
-        destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
+          DEFAULT: 'var(--color-background-muted)',
+          foreground: 'var(--color-text-primary)',
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
+          DEFAULT: 'var(--color-background-muted)',
+          foreground: 'var(--color-text-secondary)',
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
-        },
-        popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
+          DEFAULT: 'var(--color-background-blue)',
+          foreground: 'var(--color-text-blue)',
         },
         card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
+          DEFAULT: 'var(--color-background-card)',
+          foreground: 'var(--color-text-primary)',
+        },
+        popover: {
+          DEFAULT: 'var(--color-background-popover)',
+          foreground: 'var(--color-text-primary)',
+        },
+        destructive: {
+          DEFAULT: 'var(--color-error)',
+          foreground: 'var(--color-on-error)',
         },
         success: {
-          DEFAULT: 'hsl(var(--success))',
-          foreground: 'hsl(var(--success-foreground))',
+          DEFAULT: 'var(--color-success)',
+          foreground: 'var(--color-on-success)',
         },
-        chart: {
-          1: 'hsl(var(--chart-1))',
-          2: 'hsl(var(--chart-2))',
-          3: 'hsl(var(--chart-3))',
-          4: 'hsl(var(--chart-4))',
-          5: 'hsl(var(--chart-5))',
-        },
+        skeleton: 'var(--color-skeleton)',
       },
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        sm: 'var(--radius-inner)',
+        md: 'var(--radius-element)',
+        lg: 'var(--radius-container)',
+        xl: 'var(--radius-page)',
       },
-      keyframes: {
-        'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' },
-        },
-        'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' },
-        },
-        'pulse-ring': {
-          '0%': { transform: 'scale(0.8)', opacity: '0.7' },
-          '70%': { transform: 'scale(2)', opacity: '0' },
-          '100%': { transform: 'scale(2)', opacity: '0' },
-        },
-      },
-      animation: {
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
-        'pulse-ring': 'pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite',
+      fontFamily: {
+        sans: [
+          'var(--font-family-body)',
+          'system-ui',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif',
+        ],
       },
     },
   },

@@ -1,7 +1,7 @@
 import { Bell, FileText, Newspaper, TrendingUp } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@astryxdesign/core/Badge'
 import { EmptyState, ListSkeleton } from '@/components/States'
 import { formatRelativo } from '@/lib/format'
 import type { Alerta, TipoAlerta } from '@/types/domain'
@@ -35,9 +35,10 @@ export function AlertasList({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-medium">{al.titulo}</span>
-                  <Badge variant={al.enviado ? 'success' : 'outline'}>
-                    {al.enviado ? 'enviado' : 'pendente'}
-                  </Badge>
+                  <Badge
+                    variant={al.enviado ? 'success' : 'warning'}
+                    label={al.enviado ? 'enviado' : 'pendente'}
+                  />
                 </div>
                 {al.descricao && (
                   <p className="mt-0.5 text-sm text-muted-foreground">

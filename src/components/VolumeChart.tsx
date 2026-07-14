@@ -54,42 +54,43 @@ export function VolumeChart({
       <BarChart data={data} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
         <CartesianGrid
           strokeDasharray="3 3"
-          stroke="hsl(var(--border))"
+          stroke="var(--color-border-emphasized)"
           vertical={false}
         />
         <XAxis
           dataKey="dia"
           tickLine={false}
           axisLine={false}
-          tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
+          tick={{ fontSize: 12, fill: 'var(--color-text-secondary)' }}
         />
         <YAxis
           allowDecimals={false}
           tickLine={false}
           axisLine={false}
           width={28}
-          tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
+          tick={{ fontSize: 12, fill: 'var(--color-text-secondary)' }}
         />
         <Tooltip
-          cursor={{ fill: 'hsl(var(--muted))', opacity: 0.4 }}
+          cursor={{ fill: 'var(--color-background-muted)' }}
           contentStyle={{
-            background: 'hsl(var(--popover))',
-            border: '1px solid hsl(var(--border))',
-            borderRadius: 8,
+            background: 'var(--color-background-popover)',
+            border: '1px solid var(--color-border)',
+            borderRadius: 10,
             fontSize: 12,
-            color: 'hsl(var(--popover-foreground))',
+            color: 'var(--color-text-primary)',
+            boxShadow: '0 4px 16px var(--color-shadow)',
           }}
         />
         <Legend wrapperStyle={{ fontSize: 12 }} />
         <Bar
           dataKey="Artigos"
-          fill="hsl(var(--chart-1))"
+          fill="var(--color-icon-blue)"
           radius={[4, 4, 0, 0]}
           maxBarSize={28}
         />
         <Bar
           dataKey="Notícias"
-          fill="hsl(var(--chart-2))"
+          fill="var(--color-icon-teal)"
           radius={[4, 4, 0, 0]}
           maxBarSize={28}
         />

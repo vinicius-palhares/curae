@@ -15,7 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@astryxdesign/core/Badge'
 import {
   useAlertas,
   useArtigos,
@@ -110,9 +110,9 @@ export default function Dashboard() {
             <TabsTrigger value="alertas">
               <Bell className="h-4 w-4" /> Alertas
               {kpis.alertasPendentes > 0 && (
-                <Badge variant="destructive" className="ml-1">
-                  {kpis.alertasPendentes}
-                </Badge>
+                <span className="ml-1">
+                  <Badge variant="error" label={kpis.alertasPendentes} />
+                </span>
               )}
             </TabsTrigger>
           </TabsList>

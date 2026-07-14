@@ -1,6 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@astryxdesign/core/Badge'
 import { EmptyState, ListSkeleton } from '@/components/States'
 import { formatRelativo } from '@/lib/format'
 import type { Noticia } from '@/types/domain'
@@ -18,11 +18,14 @@ export function NoticiasList({
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {noticias.map((n) => (
-        <Card key={n.id} className="transition-colors hover:border-primary/40">
+        <Card
+          key={n.id}
+          className="transition-colors hover:border-[var(--color-border-emphasized)]"
+        >
           <CardContent className="p-4">
             <div className="mb-2 flex items-center justify-between gap-2">
               {n.topico_nome ? (
-                <Badge variant="secondary">{n.topico_nome}</Badge>
+                <Badge variant="neutral" label={n.topico_nome} />
               ) : (
                 <span />
               )}
