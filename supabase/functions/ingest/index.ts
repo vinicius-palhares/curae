@@ -53,7 +53,9 @@ interface NoticiaIn {
 }
 
 interface Payload {
+  /** id do tópico; alternativamente envie `topico_nome` e a função resolve o id */
   topico_id?: string | null
+  topico_nome?: string | null
   artigos?: ArtigoIn[]
   noticias?: NoticiaIn[]
 }
@@ -79,7 +81,17 @@ Deno.serve(async (req: Request) => {
     auth: { persistSession: false },
   })
 
-  const topico_id = body.topico_id ?? null
+  // Resolve o tópico: aceita topico_id direto ou topico_nome (lookup por nome único)
+  let topico_id = body.topico_id ?? null
+  if (!topico_id && body.topico_nome) {
+    const { data: t } = await supabase
+      .from('topics')
+      .select('id')
+      .eq('nome', body.topico_nome)
+      .maybeSingle()
+    topico_id = t?.id ?? null
+  }
+
   const artigos = Array.isArray(body.artigos) ? body.artigos : []
   const noticias = Array.isArray(body.noticias) ? body.noticias : []
 
