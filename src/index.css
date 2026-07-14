@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 99%;
+    --foreground: 222 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 12%;
+
+    --primary: 184 72% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 24% 95%;
+    --secondary-foreground: 222 24% 22%;
+
+    --muted: 210 24% 95%;
+    --muted-foreground: 215 16% 46%;
+
+    --accent: 184 55% 93%;
+    --accent-foreground: 184 72% 22%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 58% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 214 22% 89%;
+    --input: 214 22% 89%;
+    --ring: 184 72% 32%;
+
+    --chart-1: 184 72% 38%;
+    --chart-2: 210 82% 54%;
+    --chart-3: 265 60% 60%;
+    --chart-4: 32 90% 52%;
+    --chart-5: 340 70% 56%;
+
+    --radius: 0.65rem;
+  }
+
+  .dark {
+    --background: 222 32% 8%;
+    --foreground: 210 22% 92%;
+
+    --card: 222 28% 11%;
+    --card-foreground: 210 22% 92%;
+
+    --popover: 222 28% 11%;
+    --popover-foreground: 210 22% 92%;
+
+    --primary: 184 62% 46%;
+    --primary-foreground: 222 32% 8%;
+
+    --secondary: 220 20% 17%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 20% 16%;
+    --muted-foreground: 215 15% 62%;
+
+    --accent: 220 24% 19%;
+    --accent-foreground: 184 62% 70%;
+
+    --destructive: 0 62% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 52% 44%;
+    --success-foreground: 222 32% 8%;
+
+    --border: 220 18% 21%;
+    --input: 220 18% 23%;
+    --ring: 184 62% 46%;
+
+    --chart-1: 184 62% 50%;
+    --chart-2: 210 78% 62%;
+    --chart-3: 265 68% 70%;
+    --chart-4: 32 92% 60%;
+    --chart-5: 340 74% 66%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
