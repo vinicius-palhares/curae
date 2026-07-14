@@ -25,9 +25,15 @@ import {
 import type { Kpis } from '@/types/domain'
 
 function countLast7(dates: (string | null)[]): number {
+  const agora = new Date()
   const cutoff = new Date()
   cutoff.setDate(cutoff.getDate() - 7)
-  return dates.filter((d) => d !== null && new Date(d) >= cutoff).length
+  // PubMed marca alguns artigos com data futura (ahead-of-print); limita ao passado.
+  return dates.filter((d) => {
+    if (!d) return false
+    const data = new Date(d)
+    return data >= cutoff && data <= agora
+  }).length
 }
 
 function maxIso(vals: (string | null)[]): string | null {
