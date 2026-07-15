@@ -133,11 +133,6 @@ export default function Dashboard() {
             <AlertasList alertas={alertas} loading={alertasQ.isLoading} />
           </TabsContent>
         </Tabs>
-
-        <footer className="border-t pt-6 text-center text-xs text-muted-foreground">
-          Curae · dados de PubMed (NCBI) e NewsData.io · sincronização
-          automática via n8n (self-hosted)
-        </footer>
       </main>
     </div>
   )
