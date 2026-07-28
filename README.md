@@ -97,14 +97,17 @@ Sem chaves configuradas, o app roda em **modo demonstração** (dados de exemplo
 ### 7.1 Supabase
 
 1. Crie um projeto novo em [supabase.com](https://supabase.com) (free tier).
-2. No **SQL Editor**, cole e rode [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql) (cria tabelas, RLS, índices e seed).
-3. Em **Settings → API**, copie a *Project URL* e a *anon key* para o `.env`:
+2. No **SQL Editor**, rode em ordem:
+   - [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql) — tabelas de conteúdo, RLS, seed dos 3 tópicos ativos.
+   - [`supabase/migrations/0002_auth_profiles.sql`](supabase/migrations/0002_auth_profiles.sql) — catálogo com **55 especialidades reconhecidas pelo CFM**, tabela `profiles` (1:1 com `auth.users`) e trigger que popula o profile no signup.
+3. Em **Authentication → Providers**, deixe o **Email** habilitado. Para agilizar a demo, desligue "Confirm email" em *Authentication → Sign In / Providers → Email* (o cadastro já entra logado).
+4. Em **Settings → API**, copie a *Project URL* e a *anon key* para o `.env`:
    ```
    VITE_SUPABASE_URL=https://SEU-PROJETO.supabase.co
    VITE_SUPABASE_ANON_KEY=...
    VITE_USE_MOCK=false
    ```
-4. Deploy da Edge Function (Supabase CLI):
+5. Deploy da Edge Function (Supabase CLI):
    ```bash
    supabase login
    supabase link --project-ref SEU-REF
@@ -120,7 +123,22 @@ Sem chaves configuradas, o app roda em **modo demonstração** (dados de exemplo
 2. Configure as credenciais: API key do PubMed, API key do NewsData.io,
    a URL do projeto Supabase e o `INGEST_SECRET`.
 3. (Opcional) configure o canal de alerta (Telegram/e-mail).
-4. Rode manualmente uma vez para popular o banco; depois deixe no agendamento.
+4. **Bootstrap** — rode manualmente uma vez para cada tópico ativo
+   (Cardiologia, Endocrinologia, Neurologia) usando "Test workflow" no
+   editor. Isso popula o banco antes de deixar no agendamento diário. A
+   `ingest` faz upsert por `pmid`/`external_id`, então rodar de novo não
+   duplica.
+
+## 7.3 Autenticação e especialidades
+
+- O app exige **cadastro** (email + senha) — sem sessão, `/` redireciona
+  para `/auth`. No cadastro o usuário escolhe **sua especialidade** entre
+  as 55 reconhecidas pelo CFM.
+- Se a especialidade tiver curadoria ativa (Cardio, Endo, Neuro), o
+  dashboard já abre **filtrado** nela. Caso contrário, aparece um aviso
+  explicando e o usuário navega em "Todas as áreas".
+- Para conectar uma especialidade nova a um tópico depois de criar a
+  ingestão correspondente, basta um `UPDATE especialidades SET topic_id = ...`.
 
 ## 8. Variáveis de ambiente
 

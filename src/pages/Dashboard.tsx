@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Bell, FileText, Newspaper } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Bell, FileText, Info, Newspaper } from 'lucide-react'
 import { Header } from '@/components/Header'
 import { KpiCards } from '@/components/KpiCards'
 import { VolumeChart } from '@/components/VolumeChart'
@@ -20,8 +20,10 @@ import {
   useAlertas,
   useArtigos,
   useNoticias,
+  useProfile,
   useTopicos,
 } from '@/hooks/useCurareData'
+import { useAuth } from '@/hooks/useAuth'
 import type { Kpis } from '@/types/domain'
 
 function countLast7(dates: (string | null)[]): number {
@@ -43,12 +45,30 @@ function maxIso(vals: (string | null)[]): string | null {
 }
 
 export default function Dashboard() {
+  const { user } = useAuth()
+  const profileQ = useProfile(user?.id)
+  const profile = profileQ.data
+
   const [topico, setTopico] = useState<string | null>(null)
+  const [topicoInicializado, setTopicoInicializado] = useState(false)
+
+  // Ao carregar o profile pela primeira vez, aplica o tópico da especialidade
+  // como filtro inicial (se houver curadoria pra ela). Depois disso, respeita
+  // o que o usuário clicar no chip.
+  useEffect(() => {
+    if (topicoInicializado) return
+    if (profileQ.isLoading) return
+    if (profile?.topic_id) setTopico(profile.topic_id)
+    setTopicoInicializado(true)
+  }, [profile, profileQ.isLoading, topicoInicializado])
 
   const topicosQ = useTopicos()
   const artigosQ = useArtigos(topico ?? undefined)
   const noticiasQ = useNoticias(topico ?? undefined)
   const alertasQ = useAlertas()
+
+  const especialidadeSemCuradoria =
+    Boolean(profile?.especialidade_nome) && !profile?.topic_id
 
   const artigos = useMemo(() => artigosQ.data ?? [], [artigosQ.data])
   const noticias = useMemo(() => noticiasQ.data ?? [], [noticiasQ.data])
@@ -84,6 +104,23 @@ export default function Dashboard() {
             automáticos.
           </p>
         </div>
+
+        {especialidadeSemCuradoria && (
+          <div className="flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/5 p-4">
+            <Info className="mt-0.5 h-5 w-5 text-primary" />
+            <div className="text-sm">
+              <p className="font-medium text-foreground">
+                Ainda não temos curadoria automatizada para{' '}
+                {profile?.especialidade_nome}.
+              </p>
+              <p className="text-muted-foreground">
+                Enquanto isso, explore as áreas disponíveis abaixo — as
+                fontes (PubMed e portais de notícia) frequentemente publicam
+                estudos com impacto além da especialidade original.
+              </p>
+            </div>
+          </div>
+        )}
 
         <TopicoFilter
           topicos={topicosQ.data ?? []}

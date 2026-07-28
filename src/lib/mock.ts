@@ -1,4 +1,11 @@
-import type { Alerta, Artigo, Noticia, Topico } from '@/types/domain'
+import type {
+  Alerta,
+  Artigo,
+  Especialidade,
+  Noticia,
+  Profile,
+  Topico,
+} from '@/types/domain'
 
 /**
  * Dataset de demonstração. Usado quando o Supabase não está configurado
@@ -6,6 +13,25 @@ import type { Alerta, Artigo, Noticia, Topico } from '@/types/domain'
  * antes de plugar as chaves reais. Os dados imitam o que o n8n grava
  * a partir do PubMed e do NewsData.io.
  */
+
+/** Amostra pra o combobox de cadastro no modo demonstração. Não precisa ser
+ *  a lista CFM completa — a migration 0002 popula a tabela real. */
+export const mockEspecialidades: Especialidade[] = [
+  { id: 'e1', nome: 'Cardiologia', topic_id: 't1' },
+  { id: 'e2', nome: 'Endocrinologia e Metabologia', topic_id: 't2' },
+  { id: 'e3', nome: 'Neurologia', topic_id: 't3' },
+  { id: 'e4', nome: 'Dermatologia', topic_id: null },
+  { id: 'e5', nome: 'Pediatria', topic_id: null },
+  { id: 'e6', nome: 'Ginecologia e Obstetrícia', topic_id: null },
+]
+
+export const mockProfile: Profile = {
+  id: 'mock-user',
+  nome: 'Dra. Demonstração',
+  especialidade_id: 'e1',
+  especialidade_nome: 'Cardiologia',
+  topic_id: 't1',
+}
 
 export const mockTopicos: Topico[] = [
   { id: 't1', nome: 'Cardiologia', termo_busca: 'cardiology', ativo: true },

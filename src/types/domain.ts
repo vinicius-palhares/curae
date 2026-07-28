@@ -55,6 +55,22 @@ export interface Alerta {
   enviado: boolean
 }
 
+export interface Especialidade {
+  id: string
+  nome: string
+  /** tópico com ingestão ativa; null quando ainda não há curadoria para essa especialidade */
+  topic_id: string | null
+}
+
+export interface Profile {
+  id: string
+  nome: string
+  especialidade_id: string | null
+  especialidade_nome?: string | null
+  /** derivado do join com especialidades; útil pro dashboard filtrar por padrão */
+  topic_id?: string | null
+}
+
 export interface Kpis {
   totalArtigos: number
   totalNoticias: number

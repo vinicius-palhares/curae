@@ -125,7 +125,7 @@
       "position": [1320, 300],
       "parameters": {
         "method": "POST",
-        "url": "https://xyhphgtummepmbowzfdh.supabase.co/functions/v1/ingest",
+        "url": "https://wvzgbgbkzasozwyazyic.supabase.co/functions/v1/ingest",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,

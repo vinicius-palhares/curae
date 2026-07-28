@@ -3,10 +3,19 @@ import { supabase, useMock } from '@/lib/supabase'
 import {
   mockAlertas,
   mockArtigos,
+  mockEspecialidades,
   mockNoticias,
+  mockProfile,
   mockTopicos,
 } from '@/lib/mock'
-import type { Alerta, Artigo, Noticia, Topico } from '@/types/domain'
+import type {
+  Alerta,
+  Artigo,
+  Especialidade,
+  Noticia,
+  Profile,
+  Topico,
+} from '@/types/domain'
 
 const ARTIGO_COLS =
   'id,pmid,titulo,resumo,autores,journal,publicado_em,url,topico_id,captured_at,topics(nome)'
@@ -77,6 +86,56 @@ export function useNoticias(topicoId?: string) {
       const { data, error } = await query
       if (error) throw error
       return comTopicoNome<Noticia>(data ?? [])
+    },
+  })
+}
+
+export function useEspecialidades() {
+  return useQuery({
+    queryKey: ['especialidades'],
+    queryFn: async (): Promise<Especialidade[]> => {
+      if (useMock || !supabase) return mockEspecialidades
+      const { data, error } = await supabase
+        .from('especialidades')
+        .select('id,nome,topic_id')
+        .order('nome')
+      if (error) throw error
+      return (data ?? []) as Especialidade[]
+    },
+    staleTime: 5 * 60_000,
+  })
+}
+
+/**
+ * Perfil do usuário logado + join manual com especialidade (para expor topic_id).
+ * Retorna null quando não há sessão (o RequireAuth já bloqueia, mas hooks
+ * disparam antes do redirect).
+ */
+export function useProfile(userId: string | undefined) {
+  return useQuery({
+    queryKey: ['profile', userId ?? 'anon'],
+    enabled: Boolean(userId) || useMock,
+    queryFn: async (): Promise<Profile | null> => {
+      if (useMock || !supabase) return mockProfile
+      if (!userId) return null
+      const { data, error } = await supabase
+        .from('profiles')
+        .select(
+          'id,nome,especialidade_id,especialidades(nome,topic_id)',
+        )
+        .eq('id', userId)
+        .maybeSingle()
+      if (error) throw error
+      if (!data) return null
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const esp = (data as any).especialidades
+      return {
+        id: data.id as string,
+        nome: data.nome as string,
+        especialidade_id: (data.especialidade_id as string | null) ?? null,
+        especialidade_nome: esp?.nome ?? null,
+        topic_id: esp?.topic_id ?? null,
+      }
     },
   })
 }
